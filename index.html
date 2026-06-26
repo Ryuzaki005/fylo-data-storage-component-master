@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link
+            rel="icon"
+            type="image/png"
+            sizes="32x32"
+            href="./images/favicon-32x32.png"
+        />
+        <title>Frontend Mentor | Fylo data storage component</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;700&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="./styles.css" />
+    </head>
+    <body>
+        <main class="layout">
+            <!-- Left Panel: Logo + Icons + Storage -->
+            <section class="panel panel--left" aria-label="Storage information">
+                <img class="logo" src="./images/logo.svg" alt="Fylo" />
+                <div class="icons">
+                    <img
+                        class="icons__icon"
+                        src="./images/icon-document.svg"
+                        alt=""
+                    />
+                    <img
+                        class="icons__icon"
+                        src="./images/icon-folder.svg"
+                        alt=""
+                    />
+                    <img
+                        class="icons__icon"
+                        src="./images/icon-upload.svg"
+                        alt=""
+                    />
+                </div>
+            </section>
+
+            <!-- Right Panel: Notification Card -->
+            <section class="panel panel--right">
+                <div class="storage">
+                    <p class="storage__text">
+                        You've used <strong>815 GB</strong> of your storage
+                    </p>
+                    <div
+                        class="storage__bar"
+                        role="progressbar"
+                        aria-valuenow="815"
+                        aria-valuemin="0"
+                        aria-valuemax="1000"
+                        aria-label="Storage usage: 815 of 1000 GB"
+                    >
+                        <span class="storage__bar-fill"></span>
+                        <span class="storage__bar-indicator"></span>
+                    </div>
+                    <div class="storage__labels">
+                        <p><strong>0 GB</strong></p>
+                        <p><strong>1000 GB</strong></p>
+                    </div>
+                    <p class="storage__remaining">
+                        <strong>185</strong> GB LEFT
+                    </p>
+                </div>
+
+        </main>
+
+        <footer class="attribution">
+            Challenge by
+            <a
+                href="https://www.frontendmentor.io?ref=challenge"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Frontend Mentor</a
+            >. Coded by <a href="#">Gineston DJIHINTO</a>.
+        </footer>
+    </body>
+</html>

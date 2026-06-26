@@ -1,0 +1,371 @@
+/* ===========================
+   CSS Custom Properties
+   =========================== */
+:root {
+    --color-gradient-start: hsl(6, 100%, 80%);
+    --color-gradient-end: hsl(335, 100%, 65%);
+    --color-blue-200: hsl(243, 100%, 93%);
+    --color-grayish-blue: hsl(229, 7%, 55%);
+    --color-blue-850: hsl(228, 56%, 26%);
+    --color-blue-950: hsl(229, 57%, 11%);
+
+    --font-family: "Raleway", sans-serif;
+    --font-size-base: 14px;
+
+    --transition-base: 0.3s ease;
+}
+
+/* ===========================
+   Reset & Base
+   =========================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    font-size: var(--font-size-base);
+    background-image: url("./images/bg-desktop.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: bottom;
+    background-color: var(--color-blue-950);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* ===========================
+   Layout
+   =========================== */
+.layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+/* ===========================
+   Panels
+   =========================== */
+main .panel--left {
+    background: linear-gradient(
+        to right,
+        hsl(228, 56%, 26%),
+        hsl(228, 44%, 22%)
+    );
+    border-radius: 10px 50px 10px 10px;
+    padding: 32px 36px;
+    width: 100%;
+    max-width: 400px;
+    max-height: 200px;
+}
+
+main .panel--right {
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    background-color: var(--color-blue-850);
+    border-radius: 10px;
+    padding: 25px;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: visible;
+}
+
+/* ===========================
+   Logo
+   =========================== */
+.logo {
+    width: 140px;
+    margin-bottom: 24px;
+}
+
+/* ===========================
+   Icons
+   =========================== */
+.icons {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 40px;
+}
+
+.icons__icon {
+    width: 48px;
+    height: 48px;
+    padding: 14px;
+    background-color: hsla(0, 0%, 100%, 0.08);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color var(--transition-base);
+}
+
+.icons__icon:hover {
+    background-color: hsla(0, 0%, 100%, 0.15);
+}
+
+/* ===========================
+   Storage Bar
+   =========================== */
+.storage__text {
+    color: var(--color-grayish-blue);
+    margin-bottom: 12px;
+    font-size: 13px;
+}
+
+.storage__bar {
+    position: relative;
+    width: 100%;
+    height: 12px;
+    background-color: var(--color-blue-950);
+    border-radius: 99px;
+    overflow: visible;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+}
+
+.storage__bar-fill {
+    display: block;
+    width: 81.5%;
+    height: 100%;
+    background: linear-gradient(
+        to right,
+        var(--color-gradient-start),
+        var(--color-gradient-end)
+    );
+    border-radius: 99px;
+}
+.storage {
+    width: 100%;
+    position: relative;
+}
+
+.storage__bar-indicator {
+    position: absolute;
+    top: 50%;
+    left: 81.5%;
+    transform: translate(-50%, -50%);
+    width: 16px;
+    height: 16px;
+    background-color: white;
+    border-radius: 50%;
+    border: 3px solid var(--color-gradient-start);
+}
+
+.storage__labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--color-grayish-blue);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+}
+
+.storage__remaining {
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translate(-50%, 50%);
+    background-color: white;
+    color: var(--color-grayish-blue);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 18px;
+    border-radius: 6px;
+    white-space: nowrap;
+    z-index: 1;
+}
+
+.storage__remaining strong {
+    color: var(--color-blue-950);
+}
+
+
+.storage__remaining::after {
+    display: none;
+}
+
+/* ===========================
+   Message Card
+   =========================== */
+.message {
+    background-color: white;
+    border-radius: 10px 10px 10px 10px;
+    padding: 36px 40px;
+    text-align: center;
+    width: 350px;
+    position: relative;
+}
+
+/* Triangle pointer */
+.message::before {
+    content: "";
+    position: absolute;
+    top: -14px;
+    left: 50px;
+    width: 0;
+    height: 0;
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-bottom: 15px solid white;
+}
+
+.message__title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--color-blue-950);
+    margin-bottom: 8px;
+}
+
+.message__text {
+    color: var(--color-grayish-blue);
+    font-size: 13px;
+    margin-bottom: 16px;
+}
+
+.message__subtext {
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--color-blue-950);
+    margin-bottom: 24px;
+}
+
+.message__cta {
+    display: inline-block;
+    padding: 12px 32px;
+    background: linear-gradient(
+        to right,
+        var(--color-gradient-start),
+        var(--color-gradient-end)
+    );
+    color: white;
+    font-family: var(--font-family);
+    font-weight: 700;
+    font-size: 14px;
+    border-radius: 99px;
+    cursor: pointer;
+    border: none;
+    transition:
+        opacity var(--transition-base),
+        transform var(--transition-base);
+    box-shadow: 0 6px 20px hsla(0, 0%, 0%, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.message__cta:hover {
+    opacity: 0.85;
+    transform: scale(1.02);
+}
+
+/* ===========================
+   Attribution
+   =========================== */
+.attribution {
+    margin-top: 40px;
+    font-size: 12px;
+    color: var(--color-grayish-blue);
+    text-align: center;
+}
+
+.attribution a {
+    color: var(--color-blue-200);
+}
+
+.attribution a:hover {
+    color: white;
+}
+
+/* ===========================
+   Responsive - Desktop
+   =========================== */
+@media (min-width: 960px) {
+    body {
+        padding: 48px;
+    }
+
+    .layout {
+        flex-direction: row;
+        align-items: flex-end;
+        gap: 20px;
+        max-width: 950px;
+        width: 100%;
+    }
+
+    .panel--left {
+        flex: 0.5;
+        min-width: 0;
+        max-width: 240px;
+    }
+
+    .panel--right {
+        flex-shrink: 0;
+        width: 420px;
+    }
+
+    .message {
+        border-radius: 10px;
+        padding: 48px 40px;
+        text-align: left;
+    }
+
+    .message::before {
+        left: 50px;
+        top: -14px;
+    }
+
+    .storage__remaining {
+        position: absolute;
+        top: -50px;
+        left: auto;
+        right: 0;
+        bottom: auto;
+        transform: none;
+        background-color: white;
+        color: var(--color-grayish-blue);
+        font-size: 12px;
+        padding: 15px 25px;
+        border-radius: 6px 6px 0 6px;
+        white-space: nowrap;
+    }
+
+    .storage__remaining strong {
+        color: var(--color-blue-950);
+    }
+
+    .storage__remaining::after {
+        display: block;
+        content: "";
+        position: absolute;
+        bottom: -12px;
+        right: 0px;
+        width: 0;
+        height: 0;
+        border-left: 14px solid transparent;
+        border-top: 12px solid white;
+    }
+    .storage__remaining strong {
+        font-size: 16px;
+        font-weight: 700;
+    }
+}
